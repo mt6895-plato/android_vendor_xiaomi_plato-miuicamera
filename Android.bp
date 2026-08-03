@@ -210,7 +210,10 @@ android_app_import {
     owner: "xiaomi",
     apk: "proprietary/system_ext/priv-app/MiuiCamera/MiuiCamera.apk",
     overrides: [
+        "GoogleCamera",
+        "Camera2",
         "Aperture",
+        "Flash",
     ],
     certificate: "platform",
     dex_preopt: {
