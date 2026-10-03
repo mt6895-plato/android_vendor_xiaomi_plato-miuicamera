@@ -69,8 +69,8 @@ cc_prebuilt_library_shared {
                 "libui",
                 "libutils",
                 "libvndksupport",
-                "vendor.mediatek.hardware.camera.isphal@1.0-system_ext",
-                "vendor.mediatek.hardware.camera.isphal-V1-ndk-system_ext",
+                "vendor.mediatek.hardware.camera.isphal@1.0",
+                "vendor.mediatek.hardware.camera.isphal-V1-ndk",
                 "libbinder_ndk",
                 "libmtkisp_metadata_sys",
                 "libc++",
@@ -120,6 +120,30 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
+    name: "libgui_shim_miuicamera",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/system_ext/lib64/libgui_shim_miuicamera.so",
+            ],
+            shared_libs: [
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    system_ext_specific: true,
+}
+
+cc_prebuilt_library_shared {
     name: "libmtkisp_metadata_sys",
     owner: "xiaomi",
     strip: {
@@ -147,8 +171,7 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "vendor.mediatek.hardware.camera.isphal-V1-ndk-system_ext",
-    stem: "vendor.mediatek.hardware.camera.isphal-V1-ndk",
+    name: "vendor.mediatek.hardware.camera.isphal-V1-ndk",
     owner: "xiaomi",
     strip: {
         none: true,
@@ -174,34 +197,15 @@ cc_prebuilt_library_shared {
     system_ext_specific: true,
 }
 
-cc_prebuilt_library_shared {
-    name: "vendor.mediatek.hardware.camera.isphal@1.0-system_ext",
-    stem: "vendor.mediatek.hardware.camera.isphal@1.0",
+android_app_import {
+    name: "ExtraPhotoGlobal",
     owner: "xiaomi",
-    strip: {
-        none: true,
+    apk: "proprietary/system_ext/priv-app/ExtraPhotoGlobal/ExtraPhotoGlobal.apk",
+    certificate: "platform",
+    dex_preopt: {
+        enabled: false,
     },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/system_ext/lib64/vendor.mediatek.hardware.camera.isphal@1.0.so",
-            ],
-            shared_libs: [
-                "android.hardware.graphics.common@1.0",
-                "android.hardware.graphics.common@1.1",
-                "libhidlbase",
-                "liblog",
-                "libutils",
-                "libcutils",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    prefer: true,
+    privileged: true,
     system_ext_specific: true,
 }
 
@@ -210,14 +214,30 @@ android_app_import {
     owner: "xiaomi",
     apk: "proprietary/system_ext/priv-app/MiuiCamera/MiuiCamera.apk",
     overrides: [
-        "GoogleCamera",
-        "Camera2",
-        "Flash",
+        "Aperture",
     ],
     certificate: "platform",
     dex_preopt: {
         enabled: false,
     },
     privileged: true,
+    system_ext_specific: true,
+}
+
+dex_import {
+    name: "com.xiaomi.hardware.camera.companion-V1",
+    owner: "xiaomi",
+    jars: [
+        "proprietary/system_ext/framework/com.xiaomi.hardware.camera.companion-V1.jar",
+    ],
+    system_ext_specific: true,
+}
+
+dex_import {
+    name: "miui-cameraopt",
+    owner: "xiaomi",
+    jars: [
+        "proprietary/system_ext/framework/miui-cameraopt.jar",
+    ],
     system_ext_specific: true,
 }
