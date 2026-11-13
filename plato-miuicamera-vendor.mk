@@ -10,7 +10,8 @@ PRODUCT_COPY_FILES += \
     vendor/xiaomi/plato-miuicamera/proprietary/system_ext/etc/cameraopt.json:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/cameraopt.json \
     vendor/xiaomi/plato-miuicamera/proprietary/system_ext/etc/cameraopt_thirdParty.json:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/cameraopt_thirdParty.json \
     vendor/xiaomi/plato-miuicamera/proprietary/system_ext/etc/camerascene.json:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/camerascene.json \
-    vendor/xiaomi/plato-miuicamera/proprietary/system_ext/etc/task_profiles_cameraopt.json:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/task_profiles_cameraopt.json
+    vendor/xiaomi/plato-miuicamera/proprietary/system_ext/etc/task_profiles_cameraopt.json:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/task_profiles_cameraopt.json \
+    vendor/xiaomi/plato-miuicamera/proprietary/vendor/etc/nhw:$(TARGET_COPY_OUT_VENDOR)/etc/nhw
 
 PRODUCT_PACKAGES += \
     libcamera_algoup_jni.xiaomi \
